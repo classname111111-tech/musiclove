@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Neon Music Collection</title>
+<style>
+  :root{
+    --bg:#030115;
+    --panel: rgba(255,255,255,0.03);
+    --neon1: #00f0ff;
+    --neon2: #ff3ad6;
+    --neon3: #7aff6b;
+    --neon4: #ffd24a;
+    --neon5: #9b6bff;
+    --accent: #7efcff;
+    --muted: rgba(255,255,255,0.6);
+  }
+
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family: Inter, system-ui, Arial;
+    background:
+      radial-gradient(1200px 600px at 10% 10%, rgba(15,10,40,0.7), transparent 10%),
+      radial-gradient(900px 500px at 90% 90%, rgba(10,20,30,0.6), transparent 10%),
+      var(--bg);
+    color:#eaf7ff;
+    padding:28px 18px;
+    line-height:1.3;
+  }
+
+  .tagline{
+    text-align:center;
+    font-size:1.6rem;
+    font-weight:600;
+    color:var(--accent);
+    animation: blinkTag 1.4s steps(2, start) infinite;
+    text-shadow: 0 0 14px rgba(126,252,255,0.3);
+    margin-bottom:28px;
+  }
+  @keyframes blinkTag{0%,100%{opacity:1;}50%{opacity:0.4;}}
+
+  .container{max-width:1100px;margin:auto;display:flex;flex-direction:column;gap:30px;}
+  section{
+    background: rgba(255,255,255,0.03);
+    border-radius:14px;
+    padding:20px;
+    box-shadow:0 0 30px rgba(0,0,0,0.5);
+  }
+  section h2{margin:0 0 16px;font-size:1.2rem;color:var(--muted);}
+
+  .box-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px,1fr));
+    gap:14px;
+  }
+
+  .song-box{
+    text-decoration:none;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:20px;
+    min-height:100px;
+    border-radius:10px;
+    color:#fff;
+    font-weight:600;
+    position:relative;
+    transition: transform 0.2s, box-shadow 0.2s;
+    background: rgba(255,255,255,0.02);
+  }
+  .song-box:hover{
+    transform:translateY(-6px);
+    box-shadow:0 0 20px rgba(255,255,255,0.1);
+  }
+  .box-title{
+    animation: blinkTitle 1.2s linear infinite;
+  }
+  @keyframes blinkTitle{
+    0%,100%{opacity:1;}
+    50%{opacity:0.5;}
+  }
+
+  .section-romantic .song-box:hover{box-shadow:0 0 20px var(--neon2);}
+  .section-patriotic .song-box:hover{box-shadow:0 0 20px var(--neon1);}
+  .section-sad .song-box:hover{box-shadow:0 0 20px var(--neon5);}
+  .section-party .song-box:hover{box-shadow:0 0 20px var(--neon4);}
+  .section-lofi .song-box:hover{box-shadow:0 0 20px var(--neon3);}
+
+  .about{
+    text-align:center;
+    padding:40px 20px;
+    border-radius:16px;
+    margin-top:30px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 0 30px rgba(0,255,255,0.15);
+  }
+  .about h2{
+    font-size:1.5rem;
+    margin-bottom:10px;
+    color: #a0ffe6;
+    text-shadow:0 0 10px rgba(160,255,230,0.5);
+  }
+  .about p{
+    max-width:700px;
+    margin:auto;
+    font-size:1rem;
+    line-height:1.6;
+    color:rgba(240,255,255,0.8);
+  }
+  .creator{
+    margin-top:20px;
+    font-size:1.1rem;
+    letter-spacing:0.5px;
+  }
+  .creator-name{
+    font-weight:700;
+    font-size:1.3rem;
+    background: linear-gradient(90deg,#00eaff,#ff7bf5,#9b6bff,#7aff6b,#ffd24a);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    animation: flickerName 1.4s infinite alternate, colorShift 5s infinite linear;
+    text-shadow:0 0 15px rgba(0,255,255,0.3);
+  }
+  @keyframes flickerName {
+    0%, 18%, 22%, 25%, 53%, 57%, 100% {opacity: 1;}
+    20%, 24%, 55% {opacity: 0.3;}
+  }
+  @keyframes colorShift {
+    0% {filter: hue-rotate(0deg);}
+    100% {filter: hue-rotate(360deg);}
+  }
+  @media (max-width:720px){
+    .tagline{font-size:1.2rem;}
+    .song-box{min-height:80px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="tagline">Feel the Beat — Neon Music Collection</div>
+
+<div class="container">
+
+  <section class="section-romantic">
+    <h2>Romantic</h2>
+    <div class="box-grid">
+      <a class="song-box" href="https://youtu.be/ZsAOnmByy38?list=RDZsAOnmByy38" target="_blank"><div class="box-title">Zara Sa</div></a>
+      <a class="song-box" href="https://youtu.be/IJq0yyWug1k?list=RDIJq0yyWug1k" target="_blank"><div class="box-title">Tum Hi Ho</div></a>
+      <a class="song-box" href="https://youtu.be/rLR37BR88T0?list=RDrLR37BR88T0" target="_blank"><div class="box-title">Tera hone laga hu</div></a>
+      <a class="song-box" href="https://youtu.be/K-Ts-NFR62o?list=RDK-Ts-NFR62o" target="_blank"><div class="box-title">Jab tak</div></a>
+    </div>
+  </section>
+
+  <section class="section-patriotic">
+    <h2>Patriotic</h2>
+    <div class="box-grid">
+      <a class="song-box" href="https://youtu.be/yOHnlNuZhgI?list=RDyOHnlNuZhgI" target="_blank"><div class="box-title">Maa Tujhe Salaam</div></a>
+      <a class="song-box" href="https://youtu.be/BKx_B1VZ2kw?list=RDjDn2bn7_YSM" target="_blank"><div class="box-title">Ae Watan</div></a>
+      <a class="song-box" href="https://youtu.be/tionpZAVPd4?list=RDtionpZAVPd4" target="_blank"><div class="box-title">Teri Mitti</div></a>
+      <a class="song-box" href="https://youtu.be/Ki4_Fc3XoSk?list=RDKi4_Fc3XoSk" target="_blank"><div class="box-title">Vande Mataram</div></a>
+    </div>
+  </section>
+
+  <section class="section-sad">
+    <h2>Sad</h2>
+    <div class="box-grid">
+      <a class="song-box" href="https://youtu.be/284Ov7ysmfA?list=RD284Ov7ysmfA" target="_blank"><div class="box-title">Channa Mereya</div></a>
+      <a class="song-box" href="https://youtu.be/xRb8hxwN5zc?list=RDxRb8hxwN5zc" target="_blank"><div class="box-title">Agar Tum Saath Ho</div></a>
+      <a class="song-box" href="https://youtu.be/KwiDJclWo44?list=RDKwiDJclWo44" target="_blank"><div class="box-title">Tadap Tadap</div></a>
+      <a class="song-box" href="https://youtu.be/2AO2Utn2eoU?list=RD2AO2Utn2eoU" target="_blank"><div class="box-title">Phir Le Aya Dil</div></a>
+    </div>
+  </section>
+
+  <section class="section-party">
+    <h2>Party</h2>
+    <div class="box-grid">
+      <a class="song-box" href="https://youtu.be/ph4i-C8UC1w?list=RDph4i-C8UC1w" target="_blank"><div class="box-title">Kala Chashma</div></a>
+      <a class="song-box" href="https://youtu.be/OqlQ5eVxbX0?list=RDOqlQ5eVxbX0" target="_blank"><div class="box-title">London Thumakda</div></a>
+      <a class="song-box" href="https://youtu.be/iwlUeXLPvf0?list=RDiwlUeXLPvf0" target="_blank"><div class="box-title">Kar Gayi Chull</div></a>
+      <a class="song-box" href="https://youtu.be/DxCfhmYe-Cw?list=RDDxCfhmYe-Cw" target="_blank"><div class="box-title">High Rated Gabru</div></a>
+    </div>
+  </section>
+
+  <section class="section-lofi">
+    <h2>Lo-fi & Chill</h2>
+    <div class="box-grid">
+      <a class="song-box" href="https://youtu.be/shG8Mu3dcIQ?list=RDQMh7153zJ21M8" target="_blank"><div class="box-title">Chill Beats</div></a>
+      <a class="song-box" href="https://youtu.be/CpS5Ex1Wx-4" target="_blank"><div class="box-title">Rainy Vibes</div></a>
+      <a class="song-box" href="https://youtu.be/yKoBrB2dSbw?list=RDyKoBrB2dSbw" target="_blank"><div class="box-title">Late Night Lofi</div></a>
+      <a class="song-box" href="https://youtu.be/Wa1IUD57Enk" target="_blank"><div class="box-title">Study & Focus</div></a>
+    </div>
+  </section>
+
+  <section>
+  <div class="about">
+    <h2>About Us</h2>
+    
+    <p class="creator">
+      Created with love of music by <span class="creator-name">Aaditya Rajpoot</span>
+    </p><p>
+      Welcome to <strong>Neon Music Collection</strong> — a space built for those who live and breathe rhythm.
+      Here, every beat, melody, and lyric comes together to brighten your day with sound and color.
+      Dive into your favorite genres, explore moods, and let music flow through you.
+    </p>
+  </div>
+</section>
+
+</div>
+</body>
+</html>
